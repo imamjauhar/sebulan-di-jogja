@@ -110,6 +110,7 @@ thead .num { font-family: inherit; }
 .low { font-weight: 700; color: var(--bus); }
 #market-table td:last-child { text-align: right; }
 #market-table button { padding: 7px 12px; font-size: 0.86rem; white-space: nowrap; }
+.phone-note { display: none; }
 .search { max-width: 420px; margin-bottom: 14px; }
 #show-all { margin-top: 14px; }
 
@@ -142,13 +143,37 @@ footer code { font-family: var(--mono); font-size: 0.86rem; overflow-wrap: anywh
   .plan { grid-template-columns: minmax(0, 1fr); }
   .receipt-side { grid-column: 1; grid-row: auto; }
 }
+@media (max-width: 760px) {
+  #wages-table .phone-note { display: block; }
+  #wages-table tr > :nth-child(2), #wages-table tr > :nth-child(4) { display: none; }
+  #wages-table thead th { white-space: normal; vertical-align: bottom; }
+}
 @media (max-width: 640px) {
   .top { flex-direction: column; align-items: flex-start; gap: 6px; position: static; }
   .top nav { max-width: 100%; }
   html { scroll-padding-top: 12px; }
   main > section + section { margin-top: 64px; }
   th, td { padding: 10px; }
-  #market-table th:nth-child(2), #market-table td:nth-child(2) { display: none; }
+  #market-table .phone-note { display: block; }
+  /* Each food takes two lines: the name and its prices, then the Add button. */
+  #market-table, #market-table thead, #market-table tbody { display: block; }
+  #market-table tr { display: grid; grid-template-columns: minmax(0, 1fr) 86px 98px; padding: 0 12px; border-bottom: 1px solid #dce6df; }
+  #market-table tbody tr:last-child { border-bottom: 0; }
+  #market-table tr > * { padding: 10px 0; border-bottom: 0; }
+  #market-table tr > :first-child { grid-row: 1 / span 2; }
+  #market-table tr > :nth-child(2) { display: none; }
+  #market-table tr > :last-child { grid-column: 2 / -1; padding-top: 0; }
+  #market-table tr > :only-child { grid-column: 1 / -1; padding-top: 10px; }
+  #market-table thead tr > :last-child { display: none; }
+  #market-table thead th { font-size: 0.8rem; }
+  #market-table .num { font-size: 0.92rem; }
+  #market-table thead .num { font-size: 0.8rem; }
+  #wages-table th, #wages-table td { padding: 10px 6px; }
+  #wages-table tr > :first-child { padding-left: 10px; }
+  #wages-table tr > :last-child { padding-right: 10px; }
+  #wages-table tbody th { font-size: 0.92rem; }
+  #wages-table .num { font-size: 0.86rem; }
+  #wages-table thead .num { font-size: 0.8rem; }
   #spending-bars li { grid-template-columns: minmax(0, 1fr) 84px; }
   #spending-bars li > span { grid-column: 1 / -1; grid-row: auto; }
   #spending-bars i { grid-column: 1; }
