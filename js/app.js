@@ -290,7 +290,8 @@ export class App {
       name.scope = "row";
       const local = App.make("small", food.indonesian);
       local.lang = "id";
-      name.append(local);
+      // The unit column does not fit on a phone, so the unit goes under the name there.
+      name.append(local, App.make("small", `per ${food.unit}`, "phone-note"));
       const cells = Object.keys(MarketData.MARKETS).map((market) => {
         const price = food.prices[market];
         const lowest = price < Math.max(...Object.values(food.prices));
@@ -325,6 +326,8 @@ export class App {
       const name = App.make("th", area.name);
       name.scope = "row";
       const rise = `${((area.wage2027 / area.wage2026 - 1) * 100).toFixed(2)}%`;
+      // On a phone two columns are hidden, and this line under the name says the same.
+      name.append(App.make("small", `Up ${rise} from ${CostData.rupiah(area.wage2026)} in 2026`, "phone-note"));
       row.append(name, ...[area.wage2026, area.wage2027].map((wage) => App.make("td", CostData.rupiah(wage), "num")),
         App.make("td", rise, "num"), App.make("td", CostData.rupiah(area.food + area.nonFood), "num"));
       return row;
