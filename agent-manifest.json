@@ -1,0 +1,88 @@
+{
+  "brand": "Sebulan di Jogja",
+  "networks": [
+    {
+      "name": "sebulan_di_jogja",
+      "front_man": "sebulan_guide",
+      "hocon": "./sebulan_di_jogja.network.json",
+      "description": "Ask what a month in Yogyakarta costs: rents, meals, market prices, bus fares, electricity, wages and average spending, each with its source.",
+      "tags": [
+        "agentified-website",
+        "cost-of-living",
+        "yogyakarta",
+        "indonesia",
+        "open-data"
+      ],
+      "sample_queries": [
+        "I'm moving to Sleman to study. What does the average student spend in a month, and on what?",
+        "Compare 5 kg of rice, 2 kg of eggs and 1 liter of cooking oil at both markets.",
+        "Put this in my planner: rent 750,000, two meals a day at 15,000 and ten bus rides a week on the student fare.",
+        "Apakah UMK 2027 di Bantul cukup untuk kos Rp600.000 dan makan di luar dua kali sehari?",
+        "What does Rumah Arny charge for cooking oil right now?",
+        "Can you find me a cheap room near UGM?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://kasirku.trade"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Asks only the shop in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sebulan_di_jogja",
+    "front_man": "sebulan_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b4f3a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sebulan_di_jogja",
+        "front_man": "sebulan_guide",
+        "aliases": [
+          "sebulan_di_jogja",
+          "sebulan_guide"
+        ],
+        "url": "sebulan_di_jogja"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_cost_facts",
+      "find_market_prices",
+      "price_basket",
+      "estimate_month",
+      "get_plan",
+      "set_plan"
+    ]
+  }
+}

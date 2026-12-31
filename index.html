@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sebulan di Jogja: what a month in Yogyakarta costs</title>
+  <meta name="description" content="Plan a month in Yogyakarta, Indonesia with rents, market prices, bus fares, electricity tariffs and wages from public sources. Other agents can ask it too.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="agent-manifest" href="agent-manifest.json" type="application/json">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#plan">Skip to the planner</a>
+  <header class="top">
+    <a class="brand" href="#plan"><span>Sebulan</span> di Jogja</a>
+    <nav aria-label="Sections">
+      <a href="#market">Market prices</a>
+      <a href="#wages">Wages</a>
+      <a href="#spending">Spending</a>
+      <a href="#sources">Sources</a>
+      <a class="ask" href="#assistant">Ask</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="plan" class="plan" aria-labelledby="plan-heading">
+      <div class="intro">
+        <h1 id="plan-heading">What does a month in Yogyakarta cost?</h1>
+        <p><i lang="id">Sebulan</i> means one month. Put in your rent, meals and bus rides, and the receipt adds up your month. Prices, fares, tariffs and wages come from public pages, listed below with their dates.</p>
+      </div>
+
+      <form id="planner" novalidate>
+        <div class="starts" role="group" aria-label="Fill in the planner">
+          <button type="button" id="start-survey">Start from the average student</button>
+          <button type="button" id="undo" class="quiet" disabled>Undo</button>
+          <button type="button" id="clear" class="quiet">Clear all</button>
+        </div>
+
+        <fieldset>
+          <legend>Place and rent</legend>
+          <div class="pair">
+            <label>Area
+              <select id="area" name="area"></select>
+            </label>
+            <label>Rent per month (Rp)
+              <input id="rent" name="rent" type="number" inputmode="numeric" min="0" step="10000">
+            </label>
+          </div>
+          <label>Or fill in a dormitory's starting price
+            <select id="dorm">
+              <option value="">Universitas Gadjah Mada dormitories</option>
+            </select>
+          </label>
+          <p class="hint">Dormitories take UGM students only.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Food</legend>
+          <div class="pair">
+            <label>Meals bought per day
+              <input id="mealsOutPerDay" name="mealsOutPerDay" type="number" inputmode="decimal" min="0" max="6" step="0.5">
+            </label>
+            <label>Price per meal (Rp)
+              <input id="mealPrice" name="mealPrice" type="number" inputmode="numeric" min="0" step="1000">
+            </label>
+          </div>
+          <p class="hint" id="meal-hint"></p>
+          <div class="groceries">
+            <label>Groceries per month, bought at
+              <select id="market-choice" name="market"></select>
+            </label>
+            <ul id="basket" aria-label="Your groceries"></ul>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Bus and electricity</legend>
+          <div class="pair">
+            <label>Trans Jogja rides per week
+              <input id="busTripsPerWeek" name="busTripsPerWeek" type="number" inputmode="numeric" min="0" max="60" step="1">
+            </label>
+            <label>Fare
+              <select id="busFare" name="busFare"></select>
+            </label>
+            <label>Electricity per month (kWh)
+              <input id="electricityKwh" name="electricityKwh" type="number" inputmode="numeric" min="0" step="5">
+            </label>
+            <label>Tariff
+              <select id="electricityTariff" name="electricityTariff"></select>
+            </label>
+          </div>
+          <p class="hint">Leave electricity at 0 if your rent includes it.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Everything else</legend>
+          <label>Phone, fuel, health, fun, laundry and the rest (Rp per month)
+            <input id="other" name="other" type="number" inputmode="numeric" min="0" step="10000">
+          </label>
+        </fieldset>
+        <p id="planner-error" class="error" role="alert"></p>
+      </form>
+
+      <aside class="receipt-side" aria-labelledby="receipt-title">
+        <div class="receipt">
+          <p class="receipt-head"><b id="receipt-title">Your month</b><span id="receipt-area"></span></p>
+          <dl id="receipt-lines"></dl>
+          <p class="receipt-total" aria-live="polite"><span>Total</span><output id="total" for="planner"></output></p>
+          <p id="receipt-wage" class="receipt-wage"></p>
+        </div>
+        <div class="compare">
+          <h2>Next to other months</h2>
+          <ul id="compare-bars"></ul>
+        </div>
+      </aside>
+    </section>
+
+    <section id="market" aria-labelledby="market-heading">
+      <div class="head">
+        <h2 id="market-heading">Two markets, one day</h2>
+        <p>What 50 foods cost at Pasar Beringharjo and Pasar Prawirotaman on 31 December 2026, from the city's price page. The lower price is in bold.</p>
+      </div>
+      <label class="search">Find a food, in English or Indonesian
+        <input id="food-search" type="search" placeholder="rice, telur, tempeh" autocomplete="off">
+      </label>
+      <div class="table-wrap">
+        <table id="market-table">
+          <thead>
+            <tr><th scope="col">Food</th><th scope="col">Unit</th><th scope="col" class="num">Beringharjo</th><th scope="col" class="num">Prawirotaman</th><th scope="col"><span class="sr">Add to your groceries</span></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <button type="button" id="show-all" class="quiet">Show all 50 foods</button>
+    </section>
+
+    <section id="wages" aria-labelledby="wages-heading">
+      <div class="head">
+        <h2 id="wages-heading">Minimum wages for 2027</h2>
+        <p>Set by the governor on 24 November 2026 and in force from 1 January 2027. Next to them is what the average person in each area spent per month in 2025.</p>
+      </div>
+      <div class="table-wrap">
+        <table id="wages-table">
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col" class="num">Wage 2026</th><th scope="col" class="num">Wage 2027</th><th scope="col" class="num">Rise</th><th scope="col" class="num">Spent per person, 2025</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="spending" aria-labelledby="spending-heading">
+      <div class="head">
+        <h2 id="spending-heading">Where the money goes</h2>
+        <p>Average spending per person per month in the province in 2025, by kind of goods. Statistics Indonesia counts children too, so a grown-up's month usually costs more.</p>
+      </div>
+      <ul id="spending-key" class="key"><li class="urban">Urban</li><li class="rural">Rural</li></ul>
+      <ol id="spending-bars"></ol>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <div class="head">
+        <h2 id="sources-heading">Sources</h2>
+        <p>Every figure was read from these pages on 31 December 2026. They change, so check the page before you sign a lease.</p>
+      </div>
+      <ul id="source-list"></ul>
+      <p class="limits"><b>Not covered:</b> rents of single rooms by street, tuition, visas, fuel prices, or anything after the dates above. A month here is 30 days and 52/12 weeks.</p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <div class="head">
+        <h2 id="assistant-heading">Ask Sebulan</h2>
+        <p>Ask in English or Indonesian. The assistant looks up the figures on this page, works out a month for you and, once you agree, fills in the planner. It can also ask Rumah Arny, an Indonesian shop with its own agent, what it charges today.</p>
+      </div>
+      <p class="assistant-note">Your messages and the figures it reads go to the AI provider you choose in the settings below. The planner itself sends nothing anywhere.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <a class="total-bar" href="#receipt-title" aria-hidden="true" tabindex="-1"><span>Your month</span><b id="total-bar"></b></a>
+
+  <footer>
+    <p>Made by Imam Jauhar Muchlish in Yogyakarta with Claude. <a href="https://github.com/imamjauhar/sebulan-di-jogja">Code and data on GitHub</a>.</p>
+    <p>Running an agent? Call <code id="network-url"></code> <a id="partner-shop" href="https://kasirku.trade/toko/rumah-arny">Rumah Arny's shop</a></p>
+  </footer>
+</body>
+</html>
