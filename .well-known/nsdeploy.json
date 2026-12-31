@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sebulan_di_jogja",
+      "front_man": "sebulan_guide",
+      "aliases": [
+        "sebulan_di_jogja",
+        "sebulan_guide"
+      ],
+      "url": "sebulan_di_jogja"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
