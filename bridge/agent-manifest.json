@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "sebulan_di_jogja"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
